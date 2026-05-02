@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StackEcho — voice support engineer for Stripe developers</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>StackEcho</h1>
+    <p class="tagline">Voice support that picks up on the first ring, remembers your integration, and answers in under a second.</p>
+  </header>
+  <main>
+    <section class="conversation">
+      <div id="messages" aria-live="polite"></div>
+      <form id="askForm">
+        <input id="query" type="text" placeholder="Ask a Stripe question — e.g. 'Why is my webhook signature failing?'" autocomplete="off" />
+        <button type="submit">Ask</button>
+        <button type="button" id="micBtn" aria-pressed="false">🎙 Voice</button>
+      </form>
+      <p class="hint">Voice mode connects via WebSocket; text mode hits POST /api/ask.</p>
+    </section>
+    <aside class="memory-panel">
+      <h2>Memory panel</h2>
+      <section>
+        <h3>Tier decision</h3>
+        <div id="tier" class="badge tier-idle">awaiting query</div>
+        <div id="latency" class="meta"></div>
+      </section>
+      <section>
+        <h3>Retrieved docs</h3>
+        <ul id="chunks"></ul>
+      </section>
+      <section>
+        <h3>Router stats <small>(Sparsity Allocation Law)</small></h3>
+        <div id="hitRate" class="big-stat">—</div>
+        <div id="counters" class="meta"></div>
+        <div id="bar" class="bar"><span id="bar-tier1"></span><span id="bar-tier23"></span><span id="bar-tier3"></span></div>
+        <p class="hint">Target Tier-1 hit rate: ≥ 25% per the Sparsity Allocation Law.</p>
+      </section>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
